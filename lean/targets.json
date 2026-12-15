@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c0c7eb9f31d65954d2e539ea5399ea6165377c1fde53db09e82c2c021102ea7c",
-      "source": {
-        "revision": "23a17eb6bad7e0214ccadb59a211429fcac4bf52",
-        "path": "README.md",
-        "sha256": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. Second question in the opening paragraph of page 81.",
-        "prior_credit": "Erdős and Subbarao printed the almost-all convergence question in 1972. Erdős, Granville, Pomerance and Spiro obtained the normal order conditionally in 1990. Plasma AI gives an unconditional formal proof of the existence of the normal-order constant."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one. Is there a real constant $\\alpha$ such that for every $\\varepsilon>0$ the set $\\{n\\ge 2:|f(n)/\\log n-\\alpha|<\\varepsilon\\}$ has natural density one?",
@@ -35,7 +23,43 @@
           "title": "欧拉函数迭代次数的正常阶",
           "value": "这个常数给出欧拉函数迭代至一所需次数的典型主项，也决定了极限分布集中在哪一点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "当 n≥2 时 Real.log n 为正。Lean 的全定义约定给 0 与 1 处的比值赋值。N=0 的初值以及误差集合中至多两个有限差异不影响 atTop 的极限。误差阈值采用严格小于，等于 ε 计作例外。",
+        "correspondence": {
+          "conclusion": "对每个 ε>0，严格小于 ε 的误差集合具有自然密度 1。密度为零的坏集合可以随 ε 改变，且可通过对角选择取得一个沿其趋于 α 的密度一集合。",
+          "correspondence": "冻结题面与 Lean 的高度、实比值、量词顺序及密度定义一致。Lean 将误差集合定义在全体自然数上，和题面 n≥2 的集合至多相差 0 与 1。截点 N>0 时比例差至多 2/N，因而命题及否定均等价。",
+          "definitions": "冻结稿第 13、35 行与 Target.lean 第 6–10 行对应正步数的欧拉函数迭代高度以及小于自然数截点的计数比例。Target.lean 第 14 行使用自然对数和实数绝对差。",
+          "hypotheses": "对 n≥2 可以由 1≤φ(n)<n 保证迭代到 1。对每个实数 ε>0 使用同一个实常数 α。原题与目标均无算术分布假设。",
+          "reviewer": "site-review-BzVM7Zxz3115j5WyF1w5tpwJM8bGWpGCfvW7THIim_s",
+          "scope": "本次核对 ErGr80 首段第二问与 ErSu72 第 (ii) 问首句。首问的分布函数和第三问的最大素因子仅为相邻范围核对，1972 年第 (ii) 问次句的两个端点也仅为范围核对。",
+          "source_statement": "ErGr80 §9，印本第 80 页末定义高度，印本第 81 页首段第二问原句为 “Is it possible that f(n)/log n is almost always constant?”。分别对应 PDF 第 76、77 页。"
+        },
+        "dependencies": "目标使用 Mathlib 的 Nat.totient、函数迭代、实对数、有限集合基数和滤子极限。固定 Plasma Solution.lean 第 56–59 行以已构造的 rectangleInput 消去中间前提。覆盖判断限于固定源码及数学对应，站内机器验收由固定提交的题仓回执给出。",
+        "domains": "被计数的自变量 n 和截点 N 是自然数，题面仅用 n≥2 的比值。迭代次数为正自然数，ε 和 α 属于实数。",
+        "evidence": {
+          "audit_sha256": "607a60d12867b7a880c9aa648394e3d9ae2c176a57adc165dee5b72b2f3b2963",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2bf647a95cbc4042fd4a508830ca6e9050c25fe7b6c11ee647b0161d6e67eac1"
+        },
+        "nonvacuity": "φ 在大于 1 的正整数上严格下降，故高度集合非空。对任意小的正 ε 都要求密度一，因此宽区间或个别子序列不足以满足命题。若两个不同常数都满足，取小于其距离一半的 ε 得到两个不交的密度一集合，从而矛盾。",
+        "preparer": "site-publication-23a17eb6bad7e0214ccadb59a211429fcac4bf52",
+        "reviewer": "site-review-BzVM7Zxz3115j5WyF1w5tpwJM8bGWpGCfvW7THIim_s",
+        "source_sha256": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b",
+        "target_digest": "c0c7eb9f31d65954d2e539ea5399ea6165377c1fde53db09e82c2c021102ea7c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. Second question in the opening paragraph of page 81.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Subbarao printed the almost-all convergence question in 1972. Erdős, Granville, Pomerance and Spiro obtained the normal order conditionally in 1990. Plasma AI gives an unconditional formal proof of the existence of the normal-order constant.",
+        "revision": "23a17eb6bad7e0214ccadb59a211429fcac4bf52",
+        "sha256": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b"
+      },
+      "state": "ready",
+      "target_digest": "c0c7eb9f31d65954d2e539ea5399ea6165377c1fde53db09e82c2c021102ea7c"
     }
   }
 }

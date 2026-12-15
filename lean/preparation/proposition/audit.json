@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=2 时一次到一。n=1 的正步数约定给出高度一。n=0 时没有命中步数并采用自然数空集下确界。",
+      "clause": "iteration-height",
+      "conclusion": "非空自然数集合的 sInf 取到最小值，所以 Lean 计出的次数恰好是首次到达一的步数。",
+      "definitions": "Nat.totient^[k] 表示迭代 k 次。初次迭代是 φ₁=φ，后续迭代为外层再施用一次 φ。",
+      "dependencies": "依赖 Mathlib 的 Nat.totient 与函数迭代及自然数的 sInf。固定证明 Statement.lean 第 32–33 行逐项同义。",
+      "hypotheses": "原文先为 k=1 定义 φ₁，再对 k≥2 递归。正整数大于一时，φ 保持为正并严格减小。",
+      "nonvacuity": "严格下降保证每个 n≥2 的命中集合非空，因此结论涉及全部题设整数上的实际迭代轨道。",
+      "quantifiers": "对每个自然数 n≥2 寻找最小的正自然数 k，冻结定义逐点给出同一个迭代高度。",
+      "scope_and_credit": "ErGr80 印本第 80 页末定义高度。1972 年印本第 123 页第 4 节也用最小命中步数定义 R。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 与 n=1 的全定义商由有限点处理。误差等于 ε 的 n 在该 ε 的好集合之外。",
+      "clause": "log-normalization",
+      "conclusion": "归一化量为 f(n)/log n。改用固定的另一对数底只会给该比值和相应极限乘同一个固定因子。",
+      "definitions": "Lean 先将自然数高度转成实数，再除以 Real.log n，然后与 α 作差并取实绝对值。",
+      "dependencies": "Real.log 和实数除法来自 Mathlib。固定 Plasma 声明同样采用 Real.log 及同一个实绝对值表达式。",
+      "hypotheses": "n≥2 保证 log n>0。印本使用 log 记号，冻结稿将自然对数作为归一化约定。",
+      "nonvacuity": "同一归一化对任意小的 ε 都必须成立，有限点处的取值与改变对数底不会使要求失去约束。",
+      "quantifiers": "每个 n≥2 的比值只使用一个自然对数分母。实常数 α 对所有正容差共同选定。",
+      "scope_and_credit": "ErGr80 第 81 页首段和 ErSu72 第 125 页均以高度除以 log n，1990 年条件结果也采用对数主项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n<N 或 n≤N 只会在每个截点变动至多一个元素，从 1 或 0 开始也只引入有限差异。",
+      "clause": "natural-density",
+      "conclusion": "Lean 的 Tendsto 等价于稿中的截点计数除以 N 趋于 d。密度 1 等价于补集比例趋零。",
+      "definitions": "Set.Iio N 给出所有小于 N 的自然数。其中恰有 N 个元素，故由 ncard 写出的分母就是 N。",
+      "dependencies": "依赖 Mathlib 的 Set.Iio、Set.ncard、Filter.atTop 和邻域极限。固定 Plasma Statement.lean 第 37–38 行复用了相同计数。",
+      "hypotheses": "N>0 时除法的分母为正，ncard 对截点内有限集合正好计数。至无穷的极限允许忽略单个初值。",
+      "nonvacuity": "分母随 N 无界增长，有限点不改变极限。无穷的稀疏子集与密度一集合在此可严格区分。",
+      "quantifiers": "对自然数截点 N 取 atTop 极限，比例收敛到实数 d。主目标对每个正 ε 取 d=1。",
+      "scope_and_credit": "ErSu72 印本第 120 页将 almost all n<x 解释为仅有 o(x) 个例外。稿与 Lean 采用相同自然密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 有 Real.log 0=Real.log 1=0，零除的商为零。冻结稿允许任意补值，有限差异界与补值无关。",
+      "clause": "finite-boundary-values",
+      "conclusion": "计数比例差至多 2/N，趋于零。因此在同一 α 与 ε 下，两套误差集具有密度一的条件等价。",
+      "definitions": "题面集显式限制 n≥2。Lean 以同一实数不等式定义全体自然数上的集合，并在计数时截断。",
+      "dependencies": "此处只用有限集合计数的误差界和实数极限。数学对应覆盖正负两个判定方向，无须外加假设。",
+      "hypotheses": "对 n≥2，两套高度与对数都一致。Lean 的全定义对数及除法可在 n=0 与 n=1 取值而保持极限语义。",
+      "nonvacuity": "有限修改引理在任意 ε>0 下保留非平凡的尾部约束，因此不会因两个边界点而改变原问的真假。",
+      "quantifiers": "每个固定的 α 与 ε 给出一对误差集合，两者的差异在全部截点上一致局限于至多两个自然数。",
+      "scope_and_credit": "冻结稿第 13、35 行明确说明有限补值。Plasma 2026 预印本第 1 节从零步起算，也只在正整数一处改变高度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一问的分布函数仅在其连续点接受计数极限。单点分布的跳跃点 α 的计数极限不由本结论给出。",
+      "clause": "normal-order",
+      "conclusion": "证明目标给出是，证明其否定给出否。对角选取可得到沿一个密度一集合的普通收敛，与 1972 年同问。",
+      "definitions": "绝对值严格小于 ε 定义 α 的开邻域。自然密度通过小于 N 的自然数截点计数来度量例外。",
+      "dependencies": "固定 Plasma Solution.lean 第 56–59 行调用 parts_ii_proved rectangleInput。内部前提已经由同文件第 23–27 行构造。",
+      "hypotheses": "这项是非问没有预设常数 α 或额外算术分布假设。序列的定义、正容差与自然密度构成全部条件。",
+      "nonvacuity": "任意小的正误差同时施于同一 α，而且两组不同常数的充分小邻域互斥，因此可能的极限唯一。",
+      "quantifiers": "外层是存在一个实常数 α，内层对每个实数 ε>0 要求密度一。由此得到与 ε 无关的同一个极限。",
+      "scope_and_credit": "本条对应 ErGr80 第 81 页第二问及 ErSu72 第 125 页第 (ii) 问首句。1990 年结果有条件，固定 Plasma 证明为肯定方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2bf647a95cbc4042fd4a508830ca6e9050c25fe7b6c11ee647b0161d6e67eac1",
+  "repository": "lean4human/L4H-20261215-033752-2BF7-NormalOrderOfTheNumberOfTotientIterations",
+  "reviewer_operation": "site-review-BzVM7Zxz3115j5WyF1w5tpwJM8bGWpGCfvW7THIim_s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErGr80 第 9 节印本第 80 页末定义迭代，第 81 页首段第二问是本条收录的完整是非问。ErSu72 第 125 页第 (ii) 问首句把其语义明确为几乎所有整数上的极限。若对每个正容差的坏集密度为零，可用嵌套的坏集 E_j={n:|f(n)/log n−α|≥1/j} 选递增截点 N_j，使 E_j 在每个 N≥N_j 的比例至多 1/j。每段 [N_j,N_{j+1}) 剔除 E_j，至第 j 段的所有剔除都在 E_j 中，故总剔除集密度为零，余集上通常极限为 α。反过来，在一个密度一集合上有通常极限时，固定容差的例外包含于该集合的补集加一个有限集。冻结稿与 Lean 只有有限个输入的取值或成员资格差异，因此它们和第二问等价。第一问的连续点分布收敛、1972 年额外的端点判定以及第三问的最大素因子各有独立范围。",
+  "source_digest": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b",
+  "target_id": "proposition"
+}
