@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\varphi_1=\\varphi$ for Euler's totient function and $\\varphi_{k+1}=\\varphi\\circ\\varphi_k$. The iteration count is $f(n)=\\min\\{k\\ge 1:\\varphi_k(n)=1\\}$.",
+      "id": "iteration-height",
+      "lean_fragment": "noncomputable def e408TotientHeight (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithm is natural.",
+      "id": "log-normalization",
+      "lean_fragment": "|(e408TotientHeight n : ℝ) / Real.log n - α|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $A$ has natural density $d$ if $\\#\\{n\\in A:n<N\\}/N\\to d$ as the positive integer $N$ tends to infinity.",
+      "id": "natural-density",
+      "lean_fragment": "def e408HasNaturalDensity (S : Set ℕ) (a : ℝ) : Prop :=\n  Tendsto (fun N : ℕ => ((S ∩ Set.Iio N).ncard : ℝ) / (Set.Iio N).ncard) atTop (𝓝 a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assigning values to the ratio at $0$ and $1$ leaves all natural densities unchanged.",
+      "id": "finite-boundary-values",
+      "lean_fragment": "{n : ℕ | |(e408TotientHeight n : ℝ) / Real.log n - α| < ε}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one. Is there a real constant $\\alpha$ such that for every $\\varepsilon>0$ the set $\\{n\\ge 2:|f(n)/\\log n-\\alpha|<\\varepsilon\\}$ has natural density one?",
+      "id": "normal-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ α : ℝ, ∀ ε > (0 : ℝ),\n    e408HasNaturalDensity {n : ℕ | |(e408TotientHeight n : ℝ) / Real.log n - α| < ε} 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23a17eb6bad7e0214ccadb59a211429fcac4bf52",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the whole second question as convergence in natural density to one real constant. The fixed Plasma AI theorem witnesses the positive answer with the same definitions.",
+      "credit": "Erdős and Graham record this question in the opening paragraph of printed page 81. Erdős and Subbarao printed the almost-all limit question in 1972. Erdős, Granville, Pomerance and Spiro obtained the normal order conditionally in 1990. Plasma AI supplies the unconditional formal proof.",
+      "motivation": "The leading term for the number of totient iterations is governed by the typical behavior of the ratio of the iteration count to the logarithm. Convergence in natural density makes the limiting distribution a point mass.",
+      "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of iterations of Euler's totient function needed to reach one. Is there a real constant $\\alpha$ such that for every $\\varepsilon>0$ the set $\\{n\\ge 2:|f(n)/\\log n-\\alpha|<\\varepsilon\\}$ has natural density one?",
+      "title": "Normal order of the number of totient iterations"
+    },
+    "zh": {
+      "contribution": "冻结命题将第二问完整写成在自然密度意义下趋于同一个实常数。Plasma AI 的固定声明采用相同定义并给出肯定答案。",
+      "credit": "埃尔德什与格雷厄姆在印本第 81 页首段记录本题。埃尔德什与苏巴拉奥于 1972 年刊出几乎所有整数上的极限问题。埃尔德什、格兰维尔、波默兰斯与斯皮罗于 1990 年得到有条件的正常阶。Plasma AI 提供无条件的形式化证明。",
+      "motivation": "迭代次数除以自然对数后，在自然密度意义下的极限给出典型的迭代次数主项，并确定单点极限分布。",
+      "statement": "对每个整数 $n\\ge 2$，令 $f(n)$ 为反复施用欧拉函数直到达到一所需的次数。是否存在实常数 $\\alpha$，使得对每个 $\\varepsilon>0$，集合 $\\{n\\ge 2:|f(n)/\\log n-\\alpha|<\\varepsilon\\}$ 都具有自然密度一？",
+      "title": "欧拉函数迭代次数的正常阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-033752-2BF7-NormalOrderOfTheNumberOfTotientIterations",
+  "review_scope": {
+    "boundary_cases": "当 n≥2 时 Real.log n 为正。Lean 的全定义约定给 0 与 1 处的比值赋值。N=0 的初值以及误差集合中至多两个有限差异不影响 atTop 的极限。误差阈值采用严格小于，等于 ε 计作例外。",
+    "correspondence": {
+      "conclusion": "对每个 ε>0，严格小于 ε 的误差集合具有自然密度 1。密度为零的坏集合可以随 ε 改变，且可通过对角选择取得一个沿其趋于 α 的密度一集合。",
+      "correspondence": "冻结题面与 Lean 的高度、实比值、量词顺序及密度定义一致。Lean 将误差集合定义在全体自然数上，和题面 n≥2 的集合至多相差 0 与 1。截点 N>0 时比例差至多 2/N，因而命题及否定均等价。",
+      "definitions": "冻结稿第 13、35 行与 Target.lean 第 6–10 行对应正步数的欧拉函数迭代高度以及小于自然数截点的计数比例。Target.lean 第 14 行使用自然对数和实数绝对差。",
+      "hypotheses": "对 n≥2 可以由 1≤φ(n)<n 保证迭代到 1。对每个实数 ε>0 使用同一个实常数 α。原题与目标均无算术分布假设。",
+      "reviewer": "site-review-BzVM7Zxz3115j5WyF1w5tpwJM8bGWpGCfvW7THIim_s",
+      "scope": "本次核对 ErGr80 首段第二问与 ErSu72 第 (ii) 问首句。首问的分布函数和第三问的最大素因子仅为相邻范围核对，1972 年第 (ii) 问次句的两个端点也仅为范围核对。",
+      "source_statement": "ErGr80 §9，印本第 80 页末定义高度，印本第 81 页首段第二问原句为 “Is it possible that f(n)/log n is almost always constant?”。分别对应 PDF 第 76、77 页。"
+    },
+    "dependencies": "目标使用 Mathlib 的 Nat.totient、函数迭代、实对数、有限集合基数和滤子极限。固定 Plasma Solution.lean 第 56–59 行以已构造的 rectangleInput 消去中间前提。覆盖判断限于固定源码及数学对应，站内机器验收由固定提交的题仓回执给出。",
+    "domains": "被计数的自变量 n 和截点 N 是自然数，题面仅用 n≥2 的比值。迭代次数为正自然数，ε 和 α 属于实数。",
+    "nonvacuity": "φ 在大于 1 的正整数上严格下降，故高度集合非空。对任意小的正 ε 都要求密度一，因此宽区间或个别子序列不足以满足命题。若两个不同常数都满足，取小于其距离一半的 ε 得到两个不交的密度一集合，从而矛盾。",
+    "preparer": "site-publication-23a17eb6bad7e0214ccadb59a211429fcac4bf52",
+    "reviewer": "site-review-BzVM7Zxz3115j5WyF1w5tpwJM8bGWpGCfvW7THIim_s",
+    "source_sha256": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b",
+    "target_digest": "c0c7eb9f31d65954d2e539ea5399ea6165377c1fde53db09e82c2c021102ea7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. Second question in the opening paragraph of page 81.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Subbarao printed the almost-all convergence question in 1972. Erdős, Granville, Pomerance and Spiro obtained the normal order conditionally in 1990. Plasma AI gives an unconditional formal proof of the existence of the normal-order constant.",
+    "revision": "23a17eb6bad7e0214ccadb59a211429fcac4bf52",
+    "sha256": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b"
+  },
+  "source_digest": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b",
+  "sources": {
+    "README.md": {
+      "sha256": "daa53dd6f3bc96ba4debc041dc3f748ab668ee2a5165d8f3a7fee5346fac727b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\nnoncomputable def e408TotientHeight (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ Nat.totient^[k] n = 1}\n\ndef e408HasNaturalDensity (S : Set ℕ) (a : ℝ) : Prop :=\n  Tendsto (fun N : ℕ => ((S ∩ Set.Iio N).ncard : ℝ) / (Set.Iio N).ncard) atTop (𝓝 a)\n\ndef wishpool_target_prop : Prop :=\n  ∃ α : ℝ, ∀ ε > (0 : ℝ),\n    e408HasNaturalDensity {n : ℕ | |(e408TotientHeight n : ℝ) / Real.log n - α| < ε} 1\n",
+    "state": "preparing",
+    "target_digest": "c0c7eb9f31d65954d2e539ea5399ea6165377c1fde53db09e82c2c021102ea7c"
+  },
+  "target_id": "proposition"
+}
